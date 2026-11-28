@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy Birthday, My Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&family=Mrs+Saint+Delafield&family=Mukta+Vaani:wght@500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: a handmade scrapbook. Taped polaroids scattered on blush paper, one chapter per section */
+  --paper: #f8e8e3;
+  --paper-deep: #f1d6cf;
+  --card: #fffaf7;
+  --ink: #3a1320;
+  --ink-soft: #6c3946;
+  --rose: #bf2f57;
+  --gold: #a8742a;
+  --tape-a: rgba(191, 47, 87, 0.28);
+  --tape-b: rgba(168, 116, 42, 0.30);
+  --display: "Gloock", "Didot", "Times New Roman", serif;
+  --script: "Mrs Saint Delafield", "Snell Roundhand", "Apple Chancery", cursive;
+  --hand: "Reenie Beanie", "Bradley Hand", "Segoe Print", cursive;
+  --body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --guj: "Mukta Vaani", "Gujarati Sangam MN", "Shruti", sans-serif;
+  --shadow: 0 1px 2px rgba(58, 19, 32, 0.12), 0 14px 30px -12px rgba(58, 19, 32, 0.38);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .07 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img, video { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 4px; }
+h1, h2 { text-wrap: balance; margin: 0; font-weight: 400; }
+
+#hearts { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+main, footer { position: relative; z-index: 1; }
+
+/* ---------- shared pieces ---------- */
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+.band { background: var(--paper-deep); }
+.chapter { padding-block: clamp(56px, 9vw, 112px); }
+.chapter-head { display: grid; gap: 8px; margin-bottom: clamp(32px, 5vw, 56px); max-width: 640px; }
+.chapter-head.center { margin-inline: auto; text-align: center; justify-items: center; }
+.kicker {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.chapter-head h2 { font-family: var(--display); font-size: clamp(2.2rem, 5.4vw, 3.6rem); line-height: 1.02; letter-spacing: -0.01em; }
+.chapter-head p { margin: 0; color: var(--ink-soft); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 13px 22px;
+  font-weight: 600; font-size: 0.98rem; text-decoration: none; cursor: pointer; border: 1.5px solid var(--rose);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.solid { background: var(--rose); color: var(--card); }
+.btn.solid:hover { background: #a6264a; }
+.btn.line { background: transparent; color: var(--rose); }
+.btn.line:hover { background: rgba(191, 47, 87, 0.08); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+.polaroid {
+  margin: 0; background: var(--card); padding: 10px 10px 0; box-shadow: var(--shadow);
+  position: relative; transform: rotate(var(--r, 0deg)); transition: transform 0.35s ease;
+}
+.polaroid::before {
+  content: ""; position: absolute; top: -13px; left: 50%; width: 88px; height: 26px; z-index: 2;
+  background: var(--tape, var(--tape-a)); transform: translateX(-50%) rotate(var(--tr, -3deg));
+  clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 24% 9%, 30% 0, 36% 8%, 42% 0, 48% 10%, 54% 0, 60% 9%, 66% 0, 72% 8%, 78% 0, 84% 10%, 90% 0, 96% 8%, 100% 0, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 76% 91%, 70% 100%, 64% 92%, 58% 100%, 52% 90%, 46% 100%, 40% 91%, 34% 100%, 28% 92%, 22% 100%, 16% 90%, 10% 100%, 4% 92%, 0 100%);
+}
+.polaroid:nth-child(even) { --tape: var(--tape-b); --tr: 4deg; }
+.polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 3; }
+.photo-btn { display: block; width: 100%; padding: 0; border: 0; background: var(--paper-deep); cursor: zoom-in; }
+.polaroid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.polaroid figcaption {
+  font-family: var(--hand); font-size: 1.45rem; line-height: 1.05; text-align: center;
+  padding: 10px 6px 14px; color: var(--ink); min-height: 3.4em; display: grid; place-items: center;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  max-width: 1120px; margin: 0 auto; padding: clamp(40px, 7vw, 88px) 20px clamp(56px, 8vw, 96px);
+  display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(36px, 5vw, 64px); align-items: center;
+}
+.hero-text { display: grid; gap: 22px; justify-items: start; }
+.date {
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.date::before { content: ""; width: 36px; height: 1px; background: currentColor; }
+.hero h1 { display: grid; }
+.hero h1 .hb {
+  font-family: var(--display); font-size: clamp(3.3rem, 9.4vw, 6.6rem); line-height: 0.9; letter-spacing: -0.025em;
+}
+.hero h1 .ml {
+  font-family: var(--script); color: var(--rose); font-size: clamp(6rem, 18vw, 12rem); line-height: 0.62;
+  margin: 0.08em 0 0 0.35em; transform: rotate(-5deg); transform-origin: left center; white-space: nowrap;
+}
+.guj { font-family: var(--guj); font-size: clamp(1.15rem, 2.4vw, 1.4rem); color: var(--ink-soft); margin: 6px 0 0; }
+.lede { margin: 0; max-width: 34ch; font-size: 1.12rem; color: var(--ink-soft); }
+.countdown {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px;
+  background: var(--card); box-shadow: 0 1px 0 rgba(58, 19, 32, 0.08); border: 1px solid rgba(191, 47, 87, 0.25);
+  font-variant-numeric: tabular-nums; font-weight: 500; font-size: 0.95rem;
+}
+.countdown .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rose); animation: pulse 1.6s ease-in-out infinite; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.deck { position: relative; width: 100%; max-width: 460px; aspect-ratio: 1 / 1.12; justify-self: center; }
+.deck .polaroid { position: absolute; width: 60%; }
+.deck .polaroid figcaption { min-height: 0; font-size: 1.6rem; }
+.deck .c1 { left: 0; top: 9%; --r: -10deg; }
+.deck .c2 { right: 0; top: 0; --r: 8deg; }
+.deck .c3 { left: 21%; top: 24%; --r: -1.5deg; z-index: 2; }
+
+/* ---------- chapter 1: childhood ---------- */
+.little { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 34px; }
+.little .polaroid { width: min(270px, 78vw); }
+.little .polaroid:nth-child(1) { --r: -4deg; }
+.little .polaroid:nth-child(2) { --r: 3deg; margin-top: 28px; }
+.little .polaroid:nth-child(3) { --r: -2deg; }
+
+/* ---------- chapter 2: us ---------- */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 44px 30px; }
+.wall .polaroid:nth-child(3n+1) { --r: -3deg; }
+.wall .polaroid:nth-child(3n+2) { --r: 2.5deg; margin-top: 18px; }
+.wall .polaroid:nth-child(3n) { --r: -1deg; }
+
+/* ---------- chapter 3: reasons ---------- */
+.note {
+  max-width: 920px; margin: 0 auto; background-color: var(--card); box-shadow: var(--shadow);
+  background-image: linear-gradient(90deg, transparent 52px, rgba(191, 47, 87, 0.35) 52px, rgba(191, 47, 87, 0.35) 53.5px, transparent 53.5px),
+                    repeating-linear-gradient(transparent 0 37px, rgba(58, 19, 32, 0.09) 37px 38px);
+  padding: 38px 28px 38px 72px; transform: rotate(-0.4deg);
+}
+.reasons { list-style: none; margin: 0; padding: 0; columns: 2 320px; column-gap: 48px; counter-reset: r; }
+.reasons li {
+  counter-increment: r; break-inside: avoid; position: relative; padding: 0 0 14px 0;
+  font-family: var(--hand); font-size: 1.62rem; line-height: 1.16;
+}
+.reasons li::before {
+  content: counter(r, decimal-leading-zero); position: absolute; left: -54px; top: 0.22em; width: 40px; text-align: right;
+  font-family: var(--display); font-size: 0.95rem; color: var(--rose);
+}
+
+/* ---------- chapter 4: gallery ---------- */
+.gallery { columns: 4 220px; column-gap: 16px; }
+.tile {
+  break-inside: avoid; margin: 0 0 16px; background: var(--card); padding: 6px; box-shadow: var(--shadow);
+  position: relative; transition: transform 0.25s ease;
+}
+.tile:hover { transform: translateY(-3px); }
+.tile img, .tile video { width: 100%; height: auto; background: var(--paper-deep); }
+.tile .live {
+  position: absolute; top: 14px; left: 14px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  background: rgba(255, 250, 247, 0.92); color: var(--rose); padding: 4px 9px; border-radius: 999px; pointer-events: none;
+}
+
+/* ---------- chapter 5: cake ---------- */
+.wish { display: grid; justify-items: center; gap: 26px; text-align: center; }
+.cake { position: relative; width: 280px; height: 280px; }
+.plate { position: absolute; left: 50%; bottom: 0; width: 310px; height: 30px; transform: translateX(-50%); border-radius: 50%; background: var(--card); box-shadow: 0 12px 26px -10px rgba(58, 19, 32, 0.45); }
+.tier { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 16px 16px 10px 10px; overflow: hidden; }
+.tier::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 30px; background:
+  radial-gradient(circle at 12px 16px, var(--frost) 11px, transparent 12px) 0 0 / 30px 30px repeat-x,
+  linear-gradient(var(--frost), var(--frost)) 0 0 / 100% 14px no-repeat; }
+.tier.bottom { bottom: 15px; width: 250px; height: 104px; --frost: #fffaf7;
+  background: radial-gradient(circle, var(--gold) 1.6px, transparent 2.2px) 6px 44px / 26px 22px, linear-gradient(#f3bccb, #e594a8); }
+.tier.top { bottom: 114px; width: 180px; height: 78px; --frost: #d9567a;
+  background: radial-gradient(circle, #ffffff 1.5px, transparent 2px) 10px 36px / 22px 18px, linear-gradient(#fff7f3, #f6d8d1); }
+.candle {
+  position: absolute; bottom: 186px; width: 40px; height: 92px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+}
+.candle:nth-of-type(1) { left: 72px; }
+.candle:nth-of-type(2) { left: 120px; }
+.candle:nth-of-type(3) { left: 168px; }
+.candle .stick { width: 13px; height: 50px; border-radius: 3px; background: repeating-linear-gradient(135deg, #fffaf7 0 6px, var(--rose) 6px 12px); }
+.candle .flame {
+  width: 15px; height: 24px; margin-bottom: 4px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 70%, #fff8d0 0 25%, #ffc35a 55%, #ff7a3d 100%);
+  box-shadow: 0 0 18px 7px rgba(255, 186, 90, 0.5); transform-origin: 50% 90%;
+  animation: flicker 0.9s ease-in-out infinite alternate; transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.candle.out .flame { opacity: 0; transform: scale(0.2); animation: none; }
+.candle.out::after {
+  content: ""; position: absolute; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: rgba(120, 100, 110, 0.35);
+  animation: smoke 1.4s ease-out forwards;
+}
+.wish-status { min-height: 1.6em; margin: 0; font-family: var(--hand); font-size: 1.9rem; color: var(--rose); }
+
+/* ---------- chapter 6: letter ---------- */
+.letter {
+  max-width: 660px; margin: 0 auto; background: var(--card); box-shadow: var(--shadow); transform: rotate(-0.6deg);
+  padding: clamp(30px, 6vw, 60px); position: relative; font-size: 1.1rem; line-height: 1.75;
+}
+.letter::before { content: ""; position: absolute; top: -14px; left: 50%; width: 120px; height: 28px; transform: translateX(-50%) rotate(2deg); background: var(--tape-a); }
+.letter .to { font-family: var(--hand); font-size: 2.3rem; margin: 0 0 14px; color: var(--rose); line-height: 1; }
+.letter p { margin: 0 0 1.05em; max-width: 62ch; }
+.letter .sign { margin: 28px 0 0; color: var(--ink-soft); }
+.letter .sign span { display: block; font-family: var(--script); font-size: 4.2rem; line-height: 0.9; color: var(--rose); margin-top: 6px; }
+
+footer { padding: 48px 20px 64px; text-align: center; display: grid; gap: 16px; justify-items: center; color: var(--ink-soft); }
+footer p { margin: 0; }
+footer .big { font-family: var(--display); font-size: clamp(1.8rem, 4.4vw, 2.6rem); color: var(--ink); line-height: 1.1; }
+
+/* ---------- lightbox ---------- */
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100%; height: 100%; color: var(--card); }
+dialog.lb::backdrop { background: rgba(30, 8, 16, 0.9); }
+.lb-inner { width: 100%; height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding: 14px 16px 20px; gap: 10px; }
+.lb-top { display: flex; justify-content: space-between; align-items: center; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.lb-stage { position: relative; min-height: 0; touch-action: pan-y; }
+.lb-stage img, .lb-stage video { position: absolute; inset: 0; margin: auto; max-height: 100%; max-width: 100%; object-fit: contain; border: 6px solid var(--card); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+.lb-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lb-cap { font-family: var(--hand); font-size: 1.7rem; text-align: center; flex: 1; line-height: 1.1; }
+.icon-btn {
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 250, 247, 0.35); background: rgba(255, 250, 247, 0.08);
+  color: var(--card); display: grid; place-items: center; cursor: pointer; flex: none;
+}
+.icon-btn:hover { background: rgba(255, 250, 247, 0.18); }
+.icon-btn svg { width: 20px; height: 20px; }
+
+/* ---------- motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes deal { from { opacity: 0; transform: translate(var(--dx, 0), 60px) rotate(0deg) scale(0.9); } to { opacity: 1; transform: rotate(var(--r)); } }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% 0 0); } }
+@keyframes pulse { 50% { transform: scale(1.5); opacity: 0.5; } }
+@keyframes flicker { from { transform: rotate(-3deg) scaleY(1); } to { transform: rotate(3deg) scaleY(1.12); } }
+@keyframes smoke { from { opacity: 0.8; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-46px) scale(2.6); } }
+.hero-text > * { animation: rise 0.7s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-text > :nth-child(2) { animation-delay: 0.08s; }
+.hero-text > :nth-child(3) { animation-delay: 0.16s; }
+.hero-text > :nth-child(4) { animation-delay: 0.24s; }
+.hero-text > :nth-child(5) { animation-delay: 0.32s; }
+.hero-text > :nth-child(6) { animation-delay: 0.4s; }
+.hero h1 .ml { animation: write 1.4s 0.5s ease-out both; }
+.deck .polaroid { animation: deal 0.9s cubic-bezier(.2, .8, .2, 1) both; }
+.deck .c1 { animation-delay: 0.25s; --dx: 40px; }
+.deck .c2 { animation-delay: 0.45s; --dx: -40px; }
+.deck .c3 { animation-delay: 0.65s; }
+.deck .polaroid:hover { animation: none; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .deck { max-width: 380px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 1rem; }
+  .wall { grid-template-columns: 1fr 1fr; gap: 34px 16px; }
+  .wall .polaroid { padding: 7px 7px 0; }
+  .wall .polaroid figcaption { font-size: 1.18rem; padding: 8px 2px 10px; }
+  .wall .polaroid::before { width: 64px; height: 20px; top: -10px; }
+  .gallery { columns: 2; column-gap: 10px; }
+  .tile { margin-bottom: 10px; padding: 4px; }
+  .note { padding: 30px 18px 30px 58px; background-image: linear-gradient(90deg, transparent 40px, rgba(191, 47, 87, 0.35) 40px, rgba(191, 47, 87, 0.35) 41.5px, transparent 41.5px), repeating-linear-gradient(transparent 0 37px, rgba(58, 19, 32, 0.09) 37px 38px); }
+  .reasons li { font-size: 1.45rem; }
+  .reasons li::before { left: -48px; }
+  .cake { transform: scale(0.88); }
+  .lb-cap { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="hearts" aria-hidden="true"></canvas>
+
+<main>
+  <header class="hero">
+    <div class="hero-text">
+      <p class="date">12 November 2026</p>
+      <h1 aria-label="Happy Birthday, My Love"><span class="hb">Happy Birthday,</span><span class="ml">My Love</span></h1>
+      <p class="guj" lang="gu">જન્મદિવસની ખૂબ ખૂબ શુભકામનાઓ</p>
+      <p class="lede">I made you a little scrapbook. Every photo in here has you in it, because every good thing in my life does too.</p>
+      <p class="countdown" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="countText">It's your birthday today</span></p>
+      <div class="actions">
+        <a class="btn solid" href="#little" id="openBook">Open the scrapbook
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <button class="btn line" id="musicBtn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Play the birthday tune</span></button>
+      </div>
+    </div>
+    <div class="deck">
+      <figure class="polaroid c1"><button class="photo-btn" type="button" data-src="photos/photo_22.jpg" data-caption="Sunshine in a kurti."><img src="photos/photo_22.jpg" alt="Her smiling in a yellow floral kurti" width="720" height="1080"></button><figcaption>sunshine</figcaption></figure>
+      <figure class="polaroid c2"><button class="photo-btn" type="button" data-src="photos/photo_26.jpg" data-caption="Pretty without even trying."><img src="photos/photo_26.jpg" alt="Her sitting outdoors in a white top and jeans" width="825" height="1100"></button><figcaption>my favourite</figcaption></figure>
+      <figure class="polaroid c3"><button class="photo-btn" type="button" data-src="photos/photo_15.jpg" data-caption="Mehendi hands and that look."><img src="photos/photo_15.jpg" alt="Her sitting on a chair with mehendi on her hands" width="720" height="960"></button><figcaption>birthday girl</figcaption></figure>
+    </div>
+  </header>
+
+  <section class="chapter band" id="little" aria-labelledby="h-little">
+    <div class="wrap">
+      <div class="chapter-head center">
+        <span class="kicker">Chapter 1</span>
+        <h2 id="h-little">Before I knew you</h2>
+        <p>The cutest beginning to my favourite story.</p>
+      </div>
+      <div class="little">
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_01.jpg" data-caption="The original. Those cheeks were trouble from day one."><img src="photos/photo_01.jpg" alt="Framed baby photo of her" width="619" height="1100" loading="lazy" decoding="async"></button><figcaption>those cheeks!</figcaption></figure>
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_04.jpg" data-caption="Already practising the smile that gets her everything."><img src="photos/photo_04.jpg" alt="Her as a little girl in a green dress, smiling" width="618" height="1100" loading="lazy" decoding="async"></button><figcaption>practising that smile</figcaption></figure>
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_02.jpg" data-caption="Posing like a star since forever."><img src="photos/photo_02.jpg" alt="Her as a young girl posing against a white wall" width="494" height="1100" loading="lazy" decoding="async"></button><figcaption>star in the making</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="us" aria-labelledby="h-us">
+    <div class="wrap">
+      <div class="chapter-head">
+        <span class="kicker">Chapter 2</span>
+        <h2 id="h-us">Us</h2>
+        <p>Some of my favourite frames. All of them with you in them.</p>
+      </div>
+      <div class="wall">
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_03.jpg" data-caption="Halo and horns. We match."><img src="photos/photo_03.jpg" alt="The two of them with halo and horns filters" width="619" height="1100" loading="lazy" decoding="async"></button><figcaption>halo &amp; horns, we match</figcaption></figure>
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_08.jpg" data-caption="Dressed up, standing next to my whole world."><img src="photos/photo_08.jpg" alt="The two of them standing together, dressed up" width="720" height="960" loading="lazy" decoding="async"></button><figcaption>next to my whole world</figcaption></figure>
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_14.jpg" data-caption="Cheek to cheek, heart to heart."><img src="photos/photo_14.jpg" alt="Close-up selfie of the two of them" width="618" height="1100" loading="lazy" decoding="async"></button><figcaption>cheek to cheek</figcaption></figure>
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_06.jpg" data-caption="Cosy. Always."><img src="photos/photo_06.jpg" alt="Her resting her head on his shoulder" width="619" height="1100" loading="lazy" decoding="async"></button><figcaption>cosy, always</figcaption></figure>
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_09.jpg" data-caption="You and me, and a whole sky behind us."><img src="photos/photo_09.jpg" alt="The two of them outdoors against the sky" width="618" height="1100" loading="lazy" decoding="async"></button><figcaption>you &amp; me</figcaption></figure>
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_12.jpg" data-caption="Holding on. Not letting go."><img src="photos/photo_12.jpg" alt="Him with his arm around her" width="618" height="1100" loading="lazy" decoding="async"></button><figcaption>not letting go</figcaption></figure>
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_05.jpg" data-caption="My favourite place: right next to you."><img src="photos/photo_05.jpg" alt="Selfie of the two of them sitting together" width="619" height="1100" loading="lazy" decoding="async"></button><figcaption>my favourite place</figcaption></figure>
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_07.jpg" data-caption="Black and white, still full of colour with you."><img src="photos/photo_07.jpg" alt="Black and white selfie of the two of them with heart filters" width="619" height="1100" loading="lazy" decoding="async"></button><figcaption>full of colour</figcaption></figure>
+        <figure class="polaroid"><button class="photo-btn" type="button" data-src="photos/photo_18.jpg" data-caption="Saturday plans: you."><img src="photos/photo_18.jpg" alt="Mirror selfie of the two of them" width="619" height="1100" loading="lazy" decoding="async"></button><figcaption>saturday plans: you</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter band" id="reasons" aria-labelledby="h-reasons">
+    <div class="wrap">
+      <div class="chapter-head center">
+        <span class="kicker">Chapter 3</span>
+        <h2 id="h-reasons">Twelve reasons, for starters</h2>
+        <p>I could keep going. These are just the first ones.</p>
+      </div>
+      <div class="note">
+        <ol class="reasons">
+          <li>Your smile reaches your eyes before it reaches your lips.</li>
+          <li>Every outfit looks like it was made just for you.</li>
+          <li>You turn ordinary days into memories.</li>
+          <li>Your laugh, especially when you can't stop.</li>
+          <li>You care about people quietly and completely.</li>
+          <li>Your selfie game. Filters and all.</li>
+          <li>You make me want to be a better person.</li>
+          <li>Your patience with me. I know, I know.</li>
+          <li>Home feels like wherever you are.</li>
+          <li>Saree, kurti, lehenga, jeans. You win every time.</li>
+          <li>You are my best friend and my favourite person.</li>
+          <li>Simply you. All of you.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="gallery" aria-labelledby="h-gallery">
+    <div class="wrap">
+      <div class="chapter-head">
+        <span class="kicker">Chapter 4</span>
+        <h2 id="h-gallery">Every version of you</h2>
+        <p>Saree or selfie, filter or no filter. Tap any photo to see it big.</p>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="chapter band" id="wish" aria-labelledby="h-wish">
+    <div class="wrap wish">
+      <div class="chapter-head center">
+        <span class="kicker">Chapter 5</span>
+        <h2 id="h-wish">Make a wish</h2>
+        <p>Close your eyes, make a wish, then tap each flame to blow it out.</p>
+      </div>
+      <div class="cake" id="cake">
+        <div class="plate"></div>
+        <div class="tier bottom"></div>
+        <div class="tier top"></div>
+        <button class="candle" type="button" aria-label="Blow out candle 1"><span class="flame"></span><span class="stick"></span></button>
+        <button class="candle" type="button" aria-label="Blow out candle 2"><span class="flame"></span><span class="stick"></span></button>
+        <button class="candle" type="button" aria-label="Blow out candle 3"><span class="flame"></span><span class="stick"></span></button>
+      </div>
+      <p class="wish-status" id="wishStatus" aria-live="polite">3 candles to go</p>
+      <button class="btn line" type="button" id="relight" hidden>Light the candles again</button>
+    </div>
+  </section>
+
+  <section class="chapter" id="letter" aria-labelledby="h-letter">
+    <div class="wrap">
+      <div class="chapter-head center">
+        <span class="kicker">Chapter 6</span>
+        <h2 id="h-letter">A letter for you</h2>
+      </div>
+      <article class="letter">
+        <p class="to">My Love,</p>
+        <p>Happy birthday to the girl who makes every ordinary day feel like a celebration.</p>
+        <p>I made this little place so every version of you could live together in one spot: the baby with the chubby cheeks, the little girl already practising that smile, the queen of selfie filters, and my favourite person to stand next to in every photo.</p>
+        <p>Thank you for your laugh, your patience, your care, and for choosing me. Being with you is the best thing that has happened to me, and I want to spend many more birthdays making you smile the way you do in these pictures.</p>
+        <p>Whatever you wished for today, I hope it finds you soon. Until then, I will be right here, holding your hand.</p>
+        <p>Happy birthday, my love. I love you today, and every day after.</p>
+        <p class="sign">Forever yours,<span>Meet</span></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="big">Happy Birthday, My Love</p>
+  <p>Made with love by Meet, for 12 November 2026.</p>
+  <button class="btn solid" type="button" id="confettiBtn">Throw more confetti</button>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <div class="lb-inner">
+    <div class="lb-top">
+      <span id="lbCount">1 / 1</span>
+      <button class="icon-btn" type="button" id="lbClose" aria-label="Close photo viewer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="lb-stage" id="lbStage"></div>
+    <div class="lb-bottom">
+      <button class="icon-btn" type="button" id="lbPrev" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <p class="lb-cap" id="lbCap"></p>
+      <button class="icon-btn" type="button" id="lbNext" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const COLORS = ["#bf2f57", "#f2a7b8", "#a8742a", "#fffaf7", "#e9c47c"];
+
+  /* ---------- gallery ---------- */
+  const GALLERY = [
+    ["photo_10", 619, 1100, "Night lights. Brighter you."],
+    ["photo_11", 720, 960, "Dressed for the festival, stealing the show."],
+    ["photo_23", 720, 960, "Pink saree days."],
+    ["video_01", 480, 848, "My favourite person, moving picture edition.", true],
+    ["photo_29", 619, 1100, "Red suits you. Everything does."],
+    ["photo_20", 619, 1100, "Sunlight, denim and you."],
+    ["photo_21", 720, 1080, "Lehenga twirl loading."],
+    ["photo_32", 619, 1100, "Puppy filter. Still the cutest."],
+    ["photo_17", 720, 960, "Green saree. No notes."],
+    ["photo_13", 618, 1100, "Standing at “her” resort, as Papa says."],
+    ["photo_25", 450, 1100, "Too cool for the sun."],
+    ["photo_34", 618, 1100, "Hearts, literally."],
+    ["photo_16", 619, 1100, "That soft little smile."],
+    ["photo_44", 619, 1100, "Sun-kissed and smiling."],
+    ["photo_28", 619, 1100, "Friday fit, approved."],
+    ["photo_31", 618, 1100, "Blush on blush."],
+    ["video_02", 480, 848, "Caught in a quiet moment.", true],
+    ["photo_35", 618, 1100, "Butterflies. Same as me when I see you."],
+    ["photo_47", 619, 1100, "Simple kurti, perfect girl."],
+    ["photo_19", 619, 1100, "Mirror, mirror: still you."],
+    ["photo_50", 619, 1100, "Saree, sunshine and a hundred tiny hearts."],
+    ["photo_33", 619, 1100, "Monochrome, still glowing."],
+    ["photo_39", 618, 1100, "Golden hour giggles."],
+    ["photo_36", 619, 1100, "Butterflies again. Obviously."],
+    ["photo_42", 618, 1100, "Rajkot nights."],
+    ["photo_46", 619, 1100, "Heart filter, heart stealer."],
+    ["photo_43", 619, 1100, "Late-night selfie mode."]
+  ];
+  const grid = $("#galleryGrid");
+  GALLERY.forEach(([name, w, h, cap, isVideo]) => {
+    const fig = document.createElement("figure");
+    fig.className = "tile";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "photo-btn";
+    btn.dataset.caption = cap;
+    if (isVideo) {
+      btn.dataset.src = `videos/${name}.mp4`;
+      btn.dataset.type = "video";
+      btn.setAttribute("aria-label", `Play video: ${cap}`);
+      const v = document.createElement("video");
+      Object.assign(v, { src: `videos/${name}.mp4`, poster: `videos/${name}_poster.jpg`, muted: true, loop: true, playsInline: true, autoplay: !reduce, preload: "metadata" });
+      v.setAttribute("muted", "");
+      v.setAttribute("playsinline", "");
+      v.width = w; v.height = h;
+      btn.append(v);
+      const tag = document.createElement("span");
+      tag.className = "live";
+      tag.textContent = "Video";
+      fig.append(btn, tag);
+    } else {
+      btn.dataset.src = `photos/${name}.jpg`;
+      const img = document.createElement("img");
+      Object.assign(img, { src: `photos/${name}.jpg`, alt: cap, width: w, height: h, loading: "lazy", decoding: "async" });
+      btn.append(img);
+      fig.append(btn);
+    }
+    grid.append(fig);
+  });
+
+  /* ---------- lightbox ---------- */
+  const lb = $("#lb"), stage = $("#lbStage"), cap = $("#lbCap"), count = $("#lbCount");
+  const buttons = [...document.querySelectorAll(".photo-btn")];
+  const items = buttons.map(b => ({ src: b.dataset.src, type: b.dataset.type || "img", caption: b.dataset.caption || "", alt: (b.querySelector("img") || {}).alt || b.dataset.caption || "" }));
+  let idx = 0;
+  function render() {
+    const it = items[idx];
+    stage.replaceChildren();
+    if (it.type === "video") {
+      const v = document.createElement("video");
+      Object.assign(v, { src: it.src, muted: true, loop: true, autoplay: true, playsInline: true, controls: true });
+      v.setAttribute("playsinline", "");
+      stage.append(v);
+    } else {
+      const im = new Image();
+      im.src = it.src; im.alt = it.alt;
+      stage.append(im);
+    }
+    cap.textContent = it.caption;
+    count.textContent = `${idx + 1} / ${items.length}`;
+  }
+  const go = d => { idx = (idx + d + items.length) % items.length; render(); };
+  buttons.forEach((b, i) => b.addEventListener("click", () => { idx = i; render(); lb.showModal(); }));
+  $("#lbPrev").addEventListener("click", () => go(-1));
+  $("#lbNext").addEventListener("click", () => go(1));
+  $("#lbClose").addEventListener("click", () => lb.close());
+  lb.addEventListener("close", () => stage.replaceChildren());
+  lb.addEventListener("click", e => { if (e.target === lb || e.target === stage) lb.close(); });
+  lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+  let sx = null;
+  stage.addEventListener("pointerdown", e => { sx = e.clientX; });
+  stage.addEventListener("pointerup", e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
+
+  /* ---------- confetti ---------- */
+  let heartShape = null;
+  try { if (window.confetti && confetti.shapeFromPath) heartShape = confetti.shapeFromPath({ path: "M167 72c19,-38 37,-56 75,-56 42,0 76,33 76,75 0,76 -76,151 -151,227 -76,-76 -151,-151 -151,-227 0,-42 33,-75 75,-75 38,0 57,18 76,56z" }); } catch (e) {}
+  function burst(big) {
+    if (!window.confetti || reduce) return;
+    const shapes = heartShape ? [heartShape, "circle", "square"] : ["circle", "square"];
+    const base = { colors: COLORS, shapes, disableForReducedMotion: true, zIndex: 50 };
+    confetti({ ...base, particleCount: big ? 140 : 90, spread: 90, startVelocity: 42, origin: { y: 0.55 } });
+    setTimeout(() => confetti({ ...base, particleCount: 60, angle: 60, spread: 60, origin: { x: 0, y: 0.75 } }), 220);
+    setTimeout(() => confetti({ ...base, particleCount: 60, angle: 120, spread: 60, origin: { x: 1, y: 0.75 } }), 380);
+  }
+  $("#confettiBtn").addEventListener("click", () => burst(true));
+  setTimeout(() => burst(true), 1100);
+
+  /* ---------- countdown ---------- */
+  const start = new Date(2026, 10, 12, 0, 0, 0), end = new Date(2026, 10, 13, 0, 0, 0);
+  const countText = $("#countText");
+  const pad = n => String(n).padStart(2, "0");
+  let wasBefore = new Date() < start;
+  function tick() {
+    const now = new Date();
+    if (now < start) {
+      const s = Math.floor((start - now) / 1000);
+      const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+      countText.textContent = `Your birthday starts in ${d ? d + "d " : ""}${pad(h)}h ${pad(m)}m ${pad(sec)}s`;
+    } else {
+      countText.textContent = now < end ? "It's your birthday today" : "Still celebrating you";
+      if (wasBefore) { wasBefore = false; burst(true); }
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- candles ---------- */
+  const candles = [...document.querySelectorAll(".candle")];
+  const wishStatus = $("#wishStatus"), relight = $("#relight");
+  function updateWish() {
+    const left = candles.filter(c => !c.classList.contains("out")).length;
+    if (left === 0) {
+      wishStatus.textContent = "Wish sent. I'll do my part to make it come true.";
+      relight.hidden = false;
+      burst(true);
+    } else {
+      wishStatus.textContent = `${left} candle${left > 1 ? "s" : ""} to go`;
+    }
+  }
+  candles.forEach((c, i) => c.addEventListener("click", () => {
+    if (c.classList.contains("out")) return;
+    c.classList.add("out");
+    c.setAttribute("aria-label", `Candle ${i + 1} is out`);
+    updateWish();
+  }));
+  relight.addEventListener("click", () => {
+    candles.forEach((c, i) => { c.classList.remove("out"); c.setAttribute("aria-label", `Blow out candle ${i + 1}`); });
+    relight.hidden = true;
+    updateWish();
+  });
+
+  /* ---------- music box: Happy Birthday ---------- */
+  const musicBtn = $("#musicBtn"), musicLabel = musicBtn.querySelector("span");
+  const MEL = [[79,.75],[79,.25],[81,1],[79,1],[84,1],[83,2],
+               [79,.75],[79,.25],[81,1],[79,1],[86,1],[84,2],
+               [79,.75],[79,.25],[91,1],[88,1],[84,1],[83,1],[81,2],
+               [89,.75],[89,.25],[88,1],[84,1],[86,1],[84,3]];
+  const BASS = [[1,48],[4,43],[7,43],[10,48],[13,48],[16,41],[19,48],[22,43],[23,48]];
+  const BEAT = 0.5, LOOP_BEATS = 26, GAP = 2.2;
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  let actx = null, master = null, loopGain = null, timer = null, playing = false;
+  function setupAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    actx = new AC();
+    master = actx.createGain(); master.gain.value = 0.5;
+    const delay = actx.createDelay(); delay.delayTime.value = 0.27;
+    const fb = actx.createGain(); fb.gain.value = 0.28;
+    const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2600;
+    const wet = actx.createGain(); wet.gain.value = 0.3;
+    master.connect(actx.destination);
+    master.connect(delay); delay.connect(lp); lp.connect(fb); fb.connect(delay); lp.connect(wet); wet.connect(actx.destination);
+    return true;
+  }
+  function note(t, midi, vel, dest, partials, decay) {
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vel, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+    g.connect(dest);
+    partials.forEach(([mult, amp, type]) => {
+      const o = actx.createOscillator(), og = actx.createGain();
+      o.type = type || "sine"; o.frequency.value = hz(midi) * mult; og.gain.value = amp;
+      o.connect(og); og.connect(g);
+      o.start(t); o.stop(t + decay + 0.05);
+    });
+  }
+  function scheduleLoop() {
+    if (!playing) return;
+    loopGain = actx.createGain(); loopGain.connect(master);
+    const t0 = actx.currentTime + 0.1;
+    let beat = 0;
+    MEL.forEach(([m, d]) => {
+      note(t0 + beat * BEAT, m, 0.22, loopGain, [[1, 1], [2, 0.22], [3, 0.07], [4.16, 0.04]], 1.6);
+      beat += d;
+    });
+    BASS.forEach(([b, m]) => note(t0 + b * BEAT, m, 0.1, loopGain, [[1, 1, "triangle"], [2, 0.2]], 2.2));
+    timer = setTimeout(scheduleLoop, (LOOP_BEATS * BEAT + GAP) * 1000);
+  }
+  function stopMusic() {
+    playing = false;
+    clearTimeout(timer);
+    if (loopGain) {
+      const g = loopGain; loopGain = null;
+      g.gain.setTargetAtTime(0, actx.currentTime, 0.08);
+      setTimeout(() => g.disconnect(), 600);
+    }
+    musicBtn.setAttribute("aria-pressed", "false");
+    musicLabel.textContent = "Play the birthday tune";
+  }
+  async function startMusic() {
+    if (playing) return;
+    if (!actx && !setupAudio()) { musicLabel.textContent = "Music is not supported here"; return; }
+    try { await actx.resume(); } catch (e) { return; }
+    playing = true;
+    musicBtn.setAttribute("aria-pressed", "true");
+    musicLabel.textContent = "Pause the tune";
+    scheduleLoop();
+  }
+  musicBtn.addEventListener("click", () => (playing ? stopMusic() : startMusic()));
+  $("#openBook").addEventListener("click", () => { startMusic(); });
+
+  /* ---------- floating hearts ---------- */
+  const cv = $("#hearts");
+  if (!reduce && cv.getContext) {
+    const cx = cv.getContext("2d");
+    let W = 0, H = 0;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    addEventListener("resize", resize);
+    const make = (y) => ({ x: Math.random() * W, y: y ?? H + 20 + Math.random() * H * 0.3, s: 9 + Math.random() * 14, v: 0.25 + Math.random() * 0.45, a: 0.08 + Math.random() * 0.16, ph: Math.random() * 6.28, rot: (Math.random() - 0.5) * 0.6 });
+    const hearts = Array.from({ length: Math.round(Math.min(22, W / 50)) }, () => make(Math.random() * H));
+    const draw = (h, t) => {
+      cx.save();
+      cx.translate(h.x + Math.sin(t / 1400 + h.ph) * 18, h.y);
+      cx.rotate(h.rot + Math.sin(t / 1800 + h.ph) * 0.15);
+      cx.scale(h.s, h.s);
+      cx.globalAlpha = h.a;
+      cx.fillStyle = "#bf2f57";
+      cx.beginPath();
+      cx.moveTo(0, -0.3);
+      cx.bezierCurveTo(0, -0.62, -0.5, -0.62, -0.5, -0.25);
+      cx.bezierCurveTo(-0.5, 0.05, -0.2, 0.26, 0, 0.5);
+      cx.bezierCurveTo(0.2, 0.26, 0.5, 0.05, 0.5, -0.25);
+      cx.bezierCurveTo(0.5, -0.62, 0, -0.62, 0, -0.3);
+      cx.fill();
+      cx.restore();
+    };
+    const loop = t => {
+      cx.clearRect(0, 0, W, H);
+      hearts.forEach((h, i) => {
+        h.y -= h.v;
+        if (h.y < -30) hearts[i] = make();
+        draw(hearts[i], t);
+      });
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
